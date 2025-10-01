@@ -1,0 +1,29 @@
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.nextLine();
+        int accountNumber;
+        double initialBalance, depositAmount, withdrawAmount;
+        try {
+            accountNumber = Integer.parseInt(sc.nextLine());
+            initialBalance = Double.parseDouble(sc.nextLine());
+            depositAmount = Double.parseDouble(sc.nextLine());
+            withdrawAmount = Double.parseDouble(sc.nextLine());
+        } catch (Exception e) {
+            System.out.println("Invalid Input values.");
+            return;
+        }
+        if (accountNumber <= 0 || initialBalance < 0 || depositAmount < 0 || withdrawAmount < 0) {
+            System.out.println("Invalid Input values.");
+            return;
+        }
+        double currentBalance = initialBalance + depositAmount;
+        if (withdrawAmount > currentBalance) {
+            System.out.println("Insufficient balance");
+            return;
+        }
+        currentBalance -= withdrawAmount;
+        System.out.println(currentBalance);
+    }
+}
